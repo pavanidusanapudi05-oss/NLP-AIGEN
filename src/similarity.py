@@ -9,8 +9,12 @@ import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-from src.text_preprocessing import preprocess_text, clean_text
-from src.skill_extractor import extract_skills
+try:
+    from src.text_preprocessing import preprocess_text, clean_text
+    from src.skill_extractor import extract_skills
+except (ImportError, ModuleNotFoundError):
+    from text_preprocessing import preprocess_text, clean_text
+    from skill_extractor import extract_skills
 
 
 def compute_tfidf_cosine_similarity(text1: str, text2: str) -> float:

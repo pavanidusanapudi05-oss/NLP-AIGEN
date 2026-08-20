@@ -8,13 +8,22 @@ import re
 from typing import Dict, List, Set, Any, Tuple
 from collections import Counter
 
-from src.skills_db import (
-    SKILL_TAXONOMY,
-    SKILL_ALIASES,
-    get_all_canonical_skills,
-    get_skill_category_mapping,
-)
-from src.text_preprocessing import clean_text
+try:
+    from src.skills_db import (
+        SKILL_TAXONOMY,
+        SKILL_ALIASES,
+        get_all_canonical_skills,
+        get_skill_category_mapping,
+    )
+    from src.text_preprocessing import clean_text
+except (ImportError, ModuleNotFoundError):
+    from skills_db import (
+        SKILL_TAXONOMY,
+        SKILL_ALIASES,
+        get_all_canonical_skills,
+        get_skill_category_mapping,
+    )
+    from text_preprocessing import clean_text
 
 # Precomputed sets and mappings for high performance
 CANONICAL_SKILLS = get_all_canonical_skills()

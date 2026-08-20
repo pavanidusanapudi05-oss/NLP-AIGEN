@@ -5,7 +5,15 @@ Streamlit Web Application
 
 import io
 import os
+import sys
 import json
+from pathlib import Path
+
+# Ensure project root is in sys.path for Streamlit Community Cloud and local execution
+ROOT_DIR = Path(__file__).resolve().parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
 import streamlit as st
 import plotly.graph_objects as go
 import plotly.express as px

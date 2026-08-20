@@ -8,9 +8,14 @@ import re
 from typing import Dict, List, Any, Tuple
 from collections import Counter
 
-from src.skills_db import JOB_ROLE_PROFILES, get_skill_category_mapping
-from src.text_preprocessing import clean_text, tokenize, remove_stopwords
-from src.skill_extractor import extract_skills
+try:
+    from src.skills_db import JOB_ROLE_PROFILES, get_skill_category_mapping
+    from src.text_preprocessing import clean_text, tokenize, remove_stopwords
+    from src.skill_extractor import extract_skills
+except (ImportError, ModuleNotFoundError):
+    from skills_db import JOB_ROLE_PROFILES, get_skill_category_mapping
+    from text_preprocessing import clean_text, tokenize, remove_stopwords
+    from skill_extractor import extract_skills
 
 CATEGORY_MAP = get_skill_category_mapping()
 

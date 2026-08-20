@@ -3,8 +3,15 @@ Unit and Integration Tests for AI Resume Analyzer
 """
 
 import os
+import sys
 import unittest
 import io
+from pathlib import Path
+
+# Ensure project root is in sys.path
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
 from src.pdf_parser import extract_text_from_pdf, parse_resume, detect_sections
 from src.text_preprocessing import (
